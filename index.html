@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Satguru Fruit Company</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #ffeabf, #ffdfd0);
+      color: #333;
+    }
+
+    header {
+      background-color:rgb(159, 17, 17);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+
+    header p {
+      margin: 5px 0;
+    }
+
+    nav {
+      background-color: #fff3e0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    #orderForm {
+      display: none;
+      max-width: 400px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    form input[type="submit"] {
+      background-color: #ff7300;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #ff7300;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Satguru Fruit Company</h1>
+  <p>Owner: Deepak Arora</p>
+  <p>📞 +91-9802158000 | 📧 satgurufruits@gmail.com</p>
+</header>
+
+<nav>
+  <a href="#services">Services</a>
+  <a href="#fruits">Fruits</a>
+  <a href="#orderForm">Order</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="section" id="services">
+  <h2>🍍 Our Services</h2>
+  <p>We provide fresh, seasonal, and exotic fruits at retail & wholesale prices.</p>
+  <p>Home delivery | Bulk orders for events | Daily supplies for shops & hotels</p>
+</div>
+
+<div class="section" id="fruits">
+  <h2>🍎 Tap on any Fruit to Order</h2>
+  <div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg" alt="Apple" onclick="selectFruit('Apple')" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Table_grapes_on_white.jpg" alt="Grapes" onclick="selectFruit('Grapes')" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Hapus_Mango.jpg" alt="Mango" onclick="selectFruit('Mango')" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Orange-Fruit-Pieces.jpg" alt="Orange" onclick="selectFruit('Orange')" />
+
+  </div>
+</div>
+
+<div class="section" id="orderForm">
+  <h2>🛒 Place Your Order</h2>
+  <form>
+    <input type="text" id="fruitName" name="fruit" placeholder="Fruit Name" readonly />
+    <input type="text" placeholder="Your Name" required />
+    <input type="tel" placeholder="Mobile Number" required />
+    <input type="email" placeholder="Email Address" required />
+    <textarea rows="4" placeholder="Additional instructions..."></textarea>
+    <input type="submit" value="Submit Order" />
+  </form>
+</div>
+
+<div class="section" id="contact">
+  <h2>📬 Contact Info</h2>
+  <p>📍 Location: New sabji mandi, kaithal</p>
+  <p>📞 +91-9802158000</p>
+  <p>📧 satgurufruits@gmail.com</p>
+</div>
+
+<footer>
+  <p>&copy; 2025 Satguru Fruit Company | Designed by Deepak Arora</p>
+</footer>
+
+<script>
+  function selectFruit(fruitName) {
+    document.getElementById('fruitName').value = fruitName;
+    document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('orderForm').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
